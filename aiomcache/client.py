@@ -368,7 +368,7 @@ class FlagClient(Generic[_T]):
             if self._set_flag_handler is None:
                 raise ValidationException("flag handler must be set for non-byte values")
             value, flags = await self._set_flag_handler(value)
-        cas_value = b" %d" % _int(cas) if cas else b""
+        cas_value = b" %d" % _int(cas) if cas is not None else b""
         # Only the header is built here; the value is written once a
         # connection is held, so waiting calls don't keep a copy of it.
         header = b"%b %b %d %d %d%b\r\n" % (

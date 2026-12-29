@@ -160,6 +160,14 @@ async def test_gets_cas(mcache: Client) -> None:
     assert stored is False
 
 
+async def test_cas_zero_token(mcache: Client) -> None:
+    key = b"key:cas:zero"
+    await mcache.set(key, b"original")
+
+    assert await mcache.cas(key, b"replacement", 0) is False
+    assert await mcache.get(key) == b"original"
+
+
 async def test_cas_missing(mcache: Client) -> None:
     key, value = b'key:set', b'1'
     stored = await mcache.cas(key, value, 123)

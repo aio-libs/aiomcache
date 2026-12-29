@@ -6,6 +6,8 @@ CHANGES
 
 Unreleased
 ==========
+- Send a zero token in ``cas()`` instead of omitting the required token and
+  getting a protocol error from memcached.
 - Drop what an interrupted command still had buffered when its connection is
   discarded, instead of sending it. memcached could carry out a ``set()`` after
   the caller got ``TimeoutError``.
